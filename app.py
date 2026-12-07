@@ -71,7 +71,7 @@ def build_rag():
     )
 
     llm = ChatGroq(
-        model=LLM_MODEL,
+        model_name="openai/gpt-oss-120b",
         groq_api_key=GROQ_API_KEY.strip(),
         temperature=0.1,
         max_tokens=512
@@ -83,6 +83,7 @@ retriever, llm = build_rag()
 
 st.write("MODEL NAME:", llm.model_name)
 st.write("INVOCATION MODEL:", llm._get_invocation_params().get("model"))
+st.write("ACTUAL MODEL:", llm.model_name)
 
 if st.button("Test ChatGroq"):
     try:
