@@ -61,6 +61,7 @@ def build_rag():
 
     llm = ChatGroq(
         model=LLM_MODEL,
+        api_key=GROQ_API_KEY,
         temperature=0.1,
         max_tokens=512
     )
