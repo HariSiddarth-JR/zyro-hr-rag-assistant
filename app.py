@@ -74,7 +74,7 @@ def build_rag():
         model_name="openai/gpt-oss-120b",
         groq_api_key=GROQ_API_KEY.strip(),
         temperature=0.1,
-        max_tokens=512
+        max_tokens=1024
     )
 
     return retriever, llm
@@ -123,7 +123,12 @@ Answer:
 #-------------------------"""
 
 def format_docs(docs):
-    return "\n\n".join(doc.page_content for doc in docs)
+    return "\n\n".join(
+        f"Source: {doc.metadata.get('source', 'Unknown')}\n"
+        f"Page: {doc.metadata.get('page', 'Unknown')}\n"
+        f"Content: {doc.page_content}"
+        for doc in docs
+    )
 
 def rag_chain(question):
 
