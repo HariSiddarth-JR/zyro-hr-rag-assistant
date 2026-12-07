@@ -80,6 +80,10 @@ def build_rag():
     return retriever, llm
 
 retriever, llm = build_rag()
+
+st.write("MODEL NAME:", llm.model_name)
+st.write("INVOCATION MODEL:", llm._get_invocation_params().get("model"))
+
 if st.button("Test ChatGroq"):
     try:
         response = llm.invoke("Reply with: Hello")
