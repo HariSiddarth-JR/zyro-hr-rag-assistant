@@ -27,6 +27,10 @@ LLM_MODEL = "llama-3.3-70b-versatile"
 #Put your Groq API Key in Streamlit Secrets
 GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
 os.environ["GROQ_API_KEY"] = GROQ_API_KEY
+
+st.write("Key loaded:", bool(GROQ_API_KEY))
+st.write("Key length:", len(GROQ_API_KEY.strip()))
+st.write("Key starts correctly:", GROQ_API_KEY.strip().startswith("gsk_"))
 #"""-------------------------
 #LOAD RAG COMPONENTS
 #-------------------------"""
@@ -65,7 +69,7 @@ def build_rag():
 
     llm = ChatGroq(
         model=LLM_MODEL,
-        api_key=GROQ_API_KEY,
+        groq_api_key=GROQ_API_KEY.strip(),
         temperature=0.1,
         max_tokens=512
     )
