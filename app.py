@@ -1,5 +1,6 @@
 import os
 import streamlit as st
+from groq import Groq
 from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -154,6 +155,19 @@ def ask_bot(question):
 #-------------------------"""
 
 st.title("🤖 Zyro Dynamics HR Assistant")
+
+if st.button("Test Groq API"):
+    try:
+        client = Groq(api_key=GROQ_API_KEY.strip())
+
+        result = client.models.list()
+
+        st.success("Groq authentication successful!")
+        st.write("Available models:", len(result.data))
+
+    except Exception as e:
+        st.error(f"Groq test failed: {type(e).__name__}")
+        st.write(str(e))
 
 question = st.text_input(
     "Ask a question about HR policies"
