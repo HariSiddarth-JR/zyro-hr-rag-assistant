@@ -1,6 +1,8 @@
 import os
 import streamlit as st
 from groq import Groq
+import groq
+import langchain_groq
 from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -17,7 +19,8 @@ st.set_page_config(
     page_title="Zyro HR Assistant",
     page_icon="🤖"
 )
-
+st.write("Groq SDK:", groq.__version__)
+st.write("LangChain Groq:", langchain_groq.__version__)
 
 LLM_MODEL = "llama-3.3-70b-versatile"
 
@@ -70,7 +73,12 @@ def build_rag():
     return retriever, llm
 
 retriever, llm = build_rag()
-
+if st.button("Test ChatGroq"):
+    try:
+        response = llm.invoke("Reply with: Hello")
+        st.success(response.content)
+    except Exception as e:
+        st.error(f"{type(e).__name__}: {e}")
 #"""-------------------------
 #PROMPT
 #-------------------------"""
