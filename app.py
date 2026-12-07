@@ -22,7 +22,7 @@ st.set_page_config(
 st.write("Groq SDK:", groq.__version__)
 st.write("LangChain Groq:", langchain_groq.__version__)
 
-LLM_MODEL = "llama-3.3-70b-versatile"
+LLM_MODEL = "openai/gpt-oss-120b"
 
 #Put your Groq API Key in Streamlit Secrets
 GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
