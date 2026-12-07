@@ -24,6 +24,9 @@ st.write("LangChain Groq:", langchain_groq.__version__)
 
 LLM_MODEL = "openai/gpt-oss-120b"
 
+st.write("DEPLOYMENT VERSION: GPT-OSS-120B-TEST")
+st.write("ACTIVE MODEL:", LLM_MODEL)
+
 #Put your Groq API Key in Streamlit Secrets
 GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
 os.environ["GROQ_API_KEY"] = GROQ_API_KEY
