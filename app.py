@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 from langchain_community.document_loaders import PyPDFDirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -11,10 +12,17 @@ from langchain_core.output_parsers import StrOutputParser
 #CONFIG
 #-------------------------
 
+st.set_page_config(
+    page_title="Zyro HR Assistant",
+    page_icon="🤖"
+)
+
+
 LLM_MODEL = "llama-3.3-70b-versatile"
 
 #Put your Groq API Key in Streamlit Secrets
 GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+os.environ["GROQ_API_KEY"] = GROQ_API_KEY
 #"""-------------------------
 #LOAD RAG COMPONENTS
 #-------------------------"""
@@ -25,12 +33,18 @@ def build_rag():
     loader = PyPDFDirectoryLoader("zyro-dynamics-hr-corpus")
     documents = loader.load()
 
+    if not documents:
+        raise ValueError("No PDF documents found in the HR corpus folder.")
+
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=1000,
         chunk_overlap=200
     )
 
     chunks = splitter.split_documents(documents)
+
+    if not chunks:
+        raise ValueError("No text could be extracted from the PDFs.")
 
     embeddings = HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2"
@@ -138,15 +152,10 @@ def ask_bot(question):
 #UI
 #-------------------------"""
 
-st.set_page_config(
-page_title="Zyro HR Assistant",
-page_icon="🤖"
-)
-
 st.title("🤖 Zyro Dynamics HR Assistant")
 
 question = st.text_input(
-"Ask a question about HR policies"
+    "Ask a question about HR policies"
 )
 
 if st.button("Submit"):
@@ -158,3 +167,6 @@ if st.button("Submit"):
 
         st.markdown("### Answer")
         st.write(answer)
+    else:
+        st.warning("Please enter a question.")
+
